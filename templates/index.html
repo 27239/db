@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Upload File</title>
+</head>
+
+<body>
+    <h2>Upload a File</h2>
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <input type="submit" value="Upload">
+    </form>
+    <hr> <!-- separator line -->
+
+    <!-- Uploaded Files List -->
+    <h3>Uploaded Files:</h3>
+    <ul>
+        {% for file in files %}
+        <li>
+            <!-- Link to open or download the file -->
+            <a href="{{ url_for('uploaded_file', filename=file) }}" target="_blank">
+                {{ file }}
+            </a>
+        </li>
+        {% else %}
+        <li>No files uploaded yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>
