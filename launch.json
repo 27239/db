@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "app 1",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/app1.py"
+        },
+        {
+            "name": "app 2",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/app2.py"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Start Both Servers",
+            "configurations": ["app 1", "app 2"]
+        }
+    ]
+}

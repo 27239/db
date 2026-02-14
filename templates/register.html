@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<style>
+body { font-family: Arial; background: #f4f4f4; display:flex; justify-content:center; align-items:center; height:100vh; }
+.box { background:white; padding:30px; border-radius:10px; width:300px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+input { width:100%; padding:10px; margin:10px 0; }
+button { width:100%; padding:10px; background:#28a745; color:white; border:none; cursor:pointer; }
+button:hover { background:#218838; }
+a { text-decoration:none; color:#007bff; font-size:14px; }
+p { text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Register</h2>
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button onclick="register()">Register</button>
+
+<p id="message"></p>
+<p>Already have an account? <a href="/login-page">Login here</a></p>
+</div>
+
+<script>
+async function register() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch("/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    alert(data.message);
+    window.location.href = "/login-page"; // redirect to login
+  } else {
+    document.getElementById("message").innerText = data.error;
+  }
+}
+</script>
+
+</body>
+</html>

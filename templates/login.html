@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+body { font-family: Arial; background: #f4f4f4; display:flex; justify-content:center; align-items:center; height:100vh; }
+.box { background:white; padding:30px; border-radius:10px; width:300px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+input { width:100%; padding:10px; margin:10px 0; }
+button { width:100%; padding:10px; background:#007bff; color:white; border:none; cursor:pointer; }
+button:hover { background:#0056b3; }
+p { text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Login</h2>
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+<p>Don't have an account? <a href="/">Register here</a></p>
+</div>
+
+<script>
+async function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch("/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    window.location.href = data.redirect_url + "?token=" + data.token;
+
+        
+  } else {
+    document.getElementById("message").innerText = data.error;
+  }
+}
+</script>
+
+</body>
+</html>
